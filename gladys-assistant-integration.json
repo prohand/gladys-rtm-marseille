@@ -4,100 +4,149 @@
   "name": "RTM Marseille",
   "description": {
     "en": "Next metro, tram and bus departures in Marseille",
-    "fr": "Intégration RTM Marseille pour Gladys Assistant.",
-    "de": "RTM Marseille-Integration für Gladys Assistant.",
-    "es": "Integración de RTM Marseille para Gladys Assistant."
+    "fr": "Prochains passages des métros, trams et bus RTM à Marseille",
+    "de": "Nächste Abfahrten von Metro, Tram und Bus der RTM in Marseille",
+    "es": "Próximas salidas de metro, tranvía y autobús de la RTM en Marsella"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-rtm-marseille:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-rtm-marseille/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "List the stops to watch as line:stop pairs separated by commas, e.g. M1:Vieux-Port, T2:Arenc, B1:Castellane. Save, then add the stops from the Discovery tab: one device per direction. Not sure of a stop name? Use the \"List the stops of a line\" button below. Data from the public RTM website, no account needed.",
+        "fr": "Listez les arrêts à suivre sous la forme ligne:arrêt, séparés par des virgules, par ex. M1:Vieux-Port, T2:Arenc, B1:Castellane. Enregistrez, puis ajoutez les arrêts depuis l'onglet Découverte : un appareil par direction. Un doute sur le nom d'un arrêt ? Utilisez le bouton « Lister les arrêts d'une ligne » plus bas. Données du site public de la RTM, sans compte.",
+        "de": "Die zu verfolgenden Haltestellen als Linie:Haltestelle, durch Kommas getrennt, eintragen, z. B. M1:Vieux-Port, T2:Arenc, B1:Castellane. Speichern und die Haltestellen im Tab „Erkennung“ hinzufügen: ein Gerät pro Richtung. Haltestellenname unklar? Die Schaltfläche „Haltestellen einer Linie anzeigen“ unten hilft. Daten der öffentlichen RTM-Website, ohne Konto.",
+        "es": "Indique las paradas como pares línea:parada separados por comas, p. ej. M1:Vieux-Port, T2:Arenc, B1:Castellane. Guarde y añada las paradas desde la pestaña Descubrimiento: un dispositivo por sentido. ¿Duda con el nombre de una parada? Use el botón «Listar las paradas de una línea» más abajo. Datos del sitio público de la RTM, sin cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.rtm.fr/horaires",
+          "label": {
+            "en": "RTM timetables",
+            "fr": "Horaires RTM",
+            "de": "RTM-Fahrpläne",
+            "es": "Horarios RTM"
+          }
+        },
+        {
+          "url": "https://www.rtm.fr/plans",
+          "label": {
+            "en": "Network maps",
+            "fr": "Plans du réseau",
+            "de": "Netzpläne",
+            "es": "Planos de la red"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "stops",
+      "type": "string",
+      "label": {
+        "en": "Stops to watch",
+        "fr": "Arrêts à suivre",
+        "de": "Verfolgte Haltestellen",
+        "es": "Paradas a seguir"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "line:stop pairs separated by commas. Case and accents do not matter.",
+        "fr": "Paires ligne:arrêt séparées par des virgules. Majuscules et accents indifférents.",
+        "de": "Linie:Haltestelle-Paare, durch Kommas getrennt. Groß-/Kleinschreibung und Akzente egal.",
+        "es": "Pares línea:parada separados por comas. Mayúsculas y acentos indiferentes."
+      },
+      "placeholder": {
+        "en": "e.g. M1:Vieux-Port, T2:Arenc",
+        "fr": "ex. M1:Vieux-Port, T2:Arenc",
+        "de": "z. B. M1:Vieux-Port, T2:Arenc",
+        "es": "p. ej. M1:Vieux-Port, T2:Arenc"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "alert_minutes",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "\"Departure soon\" threshold (min)",
+        "fr": "Seuil « départ imminent » (min)",
+        "de": "Schwelle „Abfahrt bald“ (min)",
+        "es": "Umbral «salida inminente» (min)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "A vehicle closer than this fires the \"Departure soon\" scene trigger and turns orange in the widget.",
+        "fr": "Un véhicule plus proche déclenche « Départ imminent » dans les scènes et passe en orange dans le widget.",
+        "de": "Ein näheres Fahrzeug löst den Szenen-Auslöser „Abfahrt bald“ aus und wird im Widget orange.",
+        "es": "Un vehículo más cercano activa el disparador «Salida inminente» y se muestra en naranja en el widget."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 5,
+      "min": 1,
+      "max": 60
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the departures of each stop are read, in seconds (30 s minimum).",
+        "fr": "Fréquence de lecture des passages de chaque arrêt, en secondes (30 s minimum).",
+        "de": "Wie oft die Abfahrten jeder Haltestelle gelesen werden, in Sekunden (mindestens 30 s).",
+        "es": "Frecuencia de lectura de las salidas de cada parada, en segundos (mínimo 30 s)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 60,
+      "min": 30,
+      "max": 600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
+      "key": "check_stops",
+      "label": {
+        "en": "Check the stops",
+        "fr": "Vérifier les arrêts",
+        "de": "Haltestellen prüfen",
+        "es": "Comprobar las paradas"
+      },
+      "timeout_seconds": 60
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "find_stops",
+      "label": {
+        "en": "List the stops of a line",
+        "fr": "Lister les arrêts d'une ligne",
+        "de": "Haltestellen einer Linie anzeigen",
+        "es": "Listar las paradas de una línea"
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "line",
+          "type": "string",
+          "label": { "en": "Line", "fr": "Ligne", "de": "Linie", "es": "Línea" },
+          "placeholder": {
+            "en": "e.g. M1, T2, B1, 82",
+            "fr": "ex. M1, T2, B1, 82",
+            "de": "z. B. M1, T2, B1, 82",
+            "es": "p. ej. M1, T2, B1, 82"
+          },
           "required": true
         }
       ]
@@ -105,75 +154,264 @@
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Departure soon",
+        "fr": "Départ imminent",
+        "de": "Abfahrt bald",
+        "es": "Salida inminente"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A metro, tram or bus will leave a watched stop within the configured threshold.",
+        "fr": "Un métro, tram ou bus part d'un arrêt suivi dans le délai configuré.",
+        "de": "Eine Metro, Tram oder ein Bus fährt innerhalb der eingestellten Schwelle von einer Haltestelle ab.",
+        "es": "Un metro, tranvía o autobús sale de una parada seguida dentro del umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Stop", "fr": "Arrêt", "de": "Haltestelle", "es": "Parada" }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "line",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": { "en": "Line", "fr": "Ligne", "de": "Linie", "es": "Línea" }
+        },
+        {
+          "key": "stop",
+          "type": "string",
+          "label": { "en": "Stop", "fr": "Arrêt", "de": "Haltestelle", "es": "Parada" }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Fahrtziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos antes de la salida"
+          }
+        },
+        {
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "real_time",
+          "type": "boolean",
+          "label": {
+            "en": "Real-time data",
+            "fr": "Donnée en temps réel",
+            "de": "Echtzeitdaten",
+            "es": "Dato en tiempo real"
+          }
+        }
+      ]
+    },
+    {
+      "key": "traffic_alert",
+      "label": {
+        "en": "Traffic alert",
+        "fr": "Alerte trafic",
+        "de": "Verkehrsmeldung",
+        "es": "Alerta de tráfico"
+      },
+      "description": {
+        "en": "RTM published a new disruption (works, incident...) on a watched line.",
+        "fr": "La RTM a publié une nouvelle perturbation (travaux, incident...) sur une ligne suivie.",
+        "de": "Die RTM hat eine neue Störung (Bauarbeiten, Vorfall...) auf einer verfolgten Linie gemeldet.",
+        "es": "La RTM publicó una nueva incidencia (obras, incidente...) en una línea seguida."
+      },
+      "fields": [
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line (e.g. M1)",
+            "fr": "Ligne (ex. M1)",
+            "de": "Linie (z. B. M1)",
+            "es": "Línea (p. ej. M1)"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "line",
+          "type": "string",
+          "label": { "en": "Line", "fr": "Ligne", "de": "Linie", "es": "Línea" }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": { "en": "Title", "fr": "Titre", "de": "Titel", "es": "Título" }
+        },
+        {
+          "key": "period",
+          "type": "string",
+          "label": { "en": "Period", "fr": "Période", "de": "Zeitraum", "es": "Periodo" }
+        },
+        {
+          "key": "category",
+          "type": "string",
+          "label": { "en": "Category", "fr": "Catégorie", "de": "Kategorie", "es": "Categoría" }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": { "en": "Details", "fr": "Détails", "de": "Details", "es": "Detalles" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_next_departures",
+      "label": {
+        "en": "Get the next departures",
+        "fr": "Obtenir les prochains passages",
+        "de": "Nächste Abfahrten abrufen",
+        "es": "Obtener las próximas salidas"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the next departures of a stop now, for the following actions (a spoken message...).",
+        "fr": "Lit les prochains passages d'un arrêt, pour les actions suivantes (message vocal...).",
+        "de": "Liest jetzt die nächsten Abfahrten einer Haltestelle für die folgenden Aktionen (Sprachnachricht...).",
+        "es": "Lee ahora las próximas salidas de una parada para las acciones siguientes (mensaje de voz...)."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "Stop", "fr": "Arrêt", "de": "Haltestelle", "es": "Parada" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Departure announced",
+            "fr": "Passage annoncé",
+            "de": "Abfahrt angekündigt",
+            "es": "Salida anunciada"
+          }
+        },
+        {
+          "key": "next_minutes",
+          "type": "number",
+          "label": {
+            "en": "Next departure (min)",
+            "fr": "Prochain passage (min)",
+            "de": "Nächste Abfahrt (min)",
+            "es": "Próxima salida (min)"
+          }
+        },
+        {
+          "key": "next_time",
+          "type": "string",
+          "label": {
+            "en": "Next departure time",
+            "fr": "Heure du prochain passage",
+            "de": "Zeit der nächsten Abfahrt",
+            "es": "Hora de la próxima salida"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Following departure (min)",
+            "fr": "Passage suivant (min)",
+            "de": "Darauffolgende Abfahrt (min)",
+            "es": "Salida siguiente (min)"
+          }
+        },
+        {
+          "key": "following_time",
+          "type": "string",
+          "label": {
+            "en": "Following departure time",
+            "fr": "Heure du passage suivant",
+            "de": "Zeit der darauffolgenden Abfahrt",
+            "es": "Hora de la salida siguiente"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": { "en": "Line", "fr": "Ligne", "de": "Linie", "es": "Línea" }
+        },
+        {
+          "key": "stop",
+          "type": "string",
+          "label": { "en": "Stop", "fr": "Arrêt", "de": "Haltestelle", "es": "Parada" }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Fahrtziel",
+            "es": "Destino"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next departures",
+        "fr": "Prochains passages",
+        "de": "Nächste Abfahrten",
+        "es": "Próximas salidas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Next departures of your stops, traffic alerts of their lines and a refresh button.",
+        "fr": "Prochains passages de vos arrêts, alertes trafic de leurs lignes et bouton d'actualisation.",
+        "de": "Nächste Abfahrten Ihrer Haltestellen, Verkehrsmeldungen ihrer Linien und Aktualisieren-Knopf.",
+        "es": "Próximas salidas de sus paradas, alertas de sus líneas y un botón para actualizar."
+      },
+      "icon": "clock",
+      "action_timeout_seconds": 20,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop (all when empty)",
+            "fr": "Arrêt (tous si vide)",
+            "de": "Haltestelle (leer = alle)",
+            "es": "Parada (todas si vacío)"
+          }
+        }
+      ]
     }
   ]
 }

@@ -31,16 +31,23 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: new GladysIntegration(), createApp, connect()
+src/app.js                        SDK wiring: every handler, registered before connect()
+src/rtm.js                        RTM API client (api.rtm.fr/front: lines, stops, departures, alerts)
+src/catalog.js                    "M1:Vieux-Port" entries -> RTM ids (one watch per direction)
+src/board.js                      reads + publishes departures, fires `departure_soon`
+src/alerts.js                     traffic alerts watcher, fires `traffic_alert`
+src/devices/index.js              discovery payload + poll pacing
+src/devices/stop.js               the stop device (external ids, features, params)
+src/actions.js                    manifest `actions` handlers (Configuration buttons)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/i18n.js                       en/fr/de/es texts shown by the code
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+test/fixtures.js                  fake api.rtm.fr (mocked fetch) + startApp helper
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
