@@ -13,5 +13,21 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the RTM Marseille integration, created from the Gladys JavaScript template.
+- Stops to watch as `line:stop` pairs (`M1:Vieux-Port, T2:Arenc`), published in the Discovery tab
+  as one device per line, direction and stop.
+- Minutes before the next and the following departure, and the time of the next one, read from
+  the public RTM API (real time when available).
+- "Departure soon" and "Traffic alert" scene triggers, "Get the next departures" scene action and
+  "Next departures" dashboard widget.
+- "Check the stops" and "List the stops of a line" buttons in the Configuration screen.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The example devices, weather driver and widget of the template.
 
 [Unreleased]: https://github.com/prohand/gladys-rtm-marseille/commits/main

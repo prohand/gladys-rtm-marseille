@@ -2,11 +2,13 @@
 
 Next metro, tram and bus departures in Marseille
 
-_Intégration RTM Marseille pour Gladys Assistant._
+_Prochains passages des métros, trams et bus RTM à Marseille, dans Gladys Assistant._
+
+One device per watched stop and direction (minutes before the next two departures), traffic
+alerts, scene triggers and actions, and a dashboard widget. Data from the public RTM website: no
+account needed. Not affiliated with RTM.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
-
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-rtm-marseille/issues).
 
 ## Install
 
