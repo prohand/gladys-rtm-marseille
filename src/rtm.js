@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
+import { dateFormatter } from './dateFormatter.js';
 
 const logger = createLogger({ name: 'rtm' });
 
@@ -115,7 +116,7 @@ export async function fetchDepartures({ lineRef, direction, stopRef }) {
 // "Europe/Paris" offset of an instant, as `+01:00`: only needed when the API
 // answer carries no usable `dateReturn` (it always did so far).
 function parisOffset(instant) {
-  const name = new Intl.DateTimeFormat('en-US', {
+  const name = dateFormatter('en-US', {
     timeZone: 'Europe/Paris',
     timeZoneName: 'longOffset',
   })
@@ -126,7 +127,7 @@ function parisOffset(instant) {
 
 function parisDate(instant) {
   // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(instant);
+  return dateFormatter('en-CA', { timeZone: 'Europe/Paris' }).format(instant);
 }
 
 /**
